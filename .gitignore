@@ -121,3 +121,6 @@ pids
 *.pid
 *.seed
 *.pid.lock
+
+# Process notes are private; they live in the private workspace config
+docs/process-notes.md

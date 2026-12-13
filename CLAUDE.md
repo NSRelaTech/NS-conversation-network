@@ -63,19 +63,27 @@ All routes under `/api/v1/`. Auth middleware via JWT Bearer token. Responses fol
 
 ### Frontend structure
 - **State**: Zustand (`stores/auth.ts`) with localStorage persistence (`ns-auth` key)
-- **Data fetching**: TanStack Query v5 with infinite queries for feeds
-- **API client**: `lib/api.ts` — wraps fetch with auth token injection and automatic refresh on 401
-- **Routing**: React Router v7, protected routes via `ProtectedRoute` wrapper in `App.tsx`
-- **UI**: shadcn/ui (New York variant) + Tailwind CSS v4 + Geist font
+- **Data fetching**: TanStack Query v5 with infinite queries for feeds. No custom hooks — direct `useQuery`/`useMutation`/`useInfiniteQuery` in components.
+- **API client**: `lib/api.ts` — wraps fetch with auth token injection and automatic refresh on 401. On refresh failure, clears auth and redirects to `/auth/login`.
+- **Routing**: React Router v7 (`App.tsx`). Auth routes (login, register, verify-email) have no layout. All other routes wrapped in `ProtectedRoute` → `Layout`.
+- **UI**: shadcn/ui (New York variant) + Tailwind CSS v4 (config inlined in `index.css` via `@theme inline`, no `tailwind.config.ts`) + Geist font. OKLch color space.
+- **Forms**: React Hook Form + Zod for validation (registration, profile edit, group create)
 - **Feed sorting**: `latest` (chronological) or `popular` (reaction_count + comment_count * 2)
+- **Feed caching gotcha**: Feed cache keys in `src/posts/cache.service.ts` must include the `sort` parameter. A past bug: cache was keyed without sort, so switching latest→popular returned stale cached results.
+- **Layout**: Desktop top nav + mobile bottom tab bar with safe-area insets (`env(safe-area-inset-bottom)`). Responsive split at `lg:` breakpoint.
 
 ### Infrastructure
 - **Railway**: Backend service (`NS-conversation-network`) + Frontend service (`empathetic-stillness`), auto-deploy from GitHub push to main
 - **Neon**: PostgreSQL database (project: `twilight-field-68099751`)
 - **Frontend serving**: `serve` package serving `dist/` with SPA fallback (`-s` flag)
 
+## Design specs
+
+- **Canvas deliberation interface**: `docs/superpowers/specs/2026-03-13-canvas-deliberation-design.md` — Phase 2 feature. Spatial whiteboards (React Flow) for structured conversations, replacing threaded/feed UIs. Adapter pattern for Harmonica/Polis/Agora integration.
+
 ## Known issues
 
-- ~50 pre-existing TypeScript strict mode errors
+- ~50 pre-existing TypeScript strict mode errors (all in backend)
 - Prisma schema has models for features not exposed in UI (notifications, blocks, multiple reaction types) — only likes are implemented in the frontend
 - Avatars stored as base64 data URLs in the database (no external storage)
+- Backend password validation regex (`src/auth/auth.validation.ts`) requires uppercase + lowercase + digit + special char — frontend Zod schema in `RegisterPage.tsx` must match exactly

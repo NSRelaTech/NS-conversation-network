@@ -3,9 +3,10 @@
 A community social network for Novi Sad residents, built by [NSRelaTech](https://github.com/NSRelaTech).
 
 Inspired by ideas from:
+- [Plurality](https://plurality.net/) (Tang, Weyl) — plural governance and collaborative technology
 - [Conversation Networks](https://arxiv.org/abs/2503.11714) (Roy, Lessig, Tang 2025) — civic communication infrastructure
 - [Decentralized Deliberation Standard](https://www.dds.xyz) (DDS) — open protocol for interoperable deliberation
-- [Plurality](https://plurality.net/) (Tang, Weyl) — plural governance and collaborative technology
+- [Comhairle](https://github.com/crownshy/comhairle) (CrownShy) — participatory democracy platform with unified data model and multi-tool workflow orchestration
 
 **Live app: [empathetic-stillness-production.up.railway.app](https://empathetic-stillness-production.up.railway.app)**
 
@@ -120,9 +121,10 @@ Open to contributions from the NSRelaTech community. Fork, branch, PR.
 
 ## References
 
+- Tang, A., & Weyl, E. G. *Plurality: The Future of Collaborative Technology and Democracy*. https://github.com/pluralitybook/plurality
 - Roy, D., Lessig, L., & Tang, A. (2025). *Conversation Networks*. arXiv:2503.11714. https://arxiv.org/abs/2503.11714
 - Decentralized Deliberation Standard. https://www.dds.xyz
-- Tang, A., & Weyl, E. G. *Plurality: The Future of Collaborative Technology and Democracy*. https://github.com/pluralitybook/plurality
+- CrownShy. *Comhairle* — participatory democracy platform. https://github.com/crownshy/comhairle — see [`docs/2026-03-19-comhairle-reference.md`](docs/2026-03-19-comhairle-reference.md) for analysis of relevant patterns (unified data model, statement role taxonomy, adaptor architecture, quadratic voting)
 
 ## License
 
